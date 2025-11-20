@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculus I - İnteraktif Atlas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- MathJax for LaTeX rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        .nav-link {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            transition: all 0.2s ease-in-out;
+            font-weight: 500;
+            color: #4b5563; /* gray-600 */
+            margin-bottom: 0.5rem;
+        }
+        .nav-link:hover {
+            background-color: #f3f4f6; /* gray-100 */
+            color: #111827;
+        }
+        .nav-link.active {
+            background-color: #eff6ff; /* blue-50 */
+            color: #2563eb; /* blue-600 */
+            font-weight: 600;
+        }
+        .nav-link i {
+            margin-right: 0.75rem;
+            width: 20px;
+            height: 20px;
+        }
+        .content-section {
+            animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Table Styling Updates for Math */
+        th {
+            background-color: #f8fafc; /* slate-50 */
+            font-weight: 600;
+            color: #334155;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+        th, td {
+            padding: 1rem 1.25rem; /* Increased padding for math formulas */
+            border-bottom: 1px solid #e2e8f0; /* slate-200 */
+            text-align: left;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            border-radius: 0.5rem;
+            overflow: hidden;
+            margin-top: 1rem;
+            border: 1px solid #e2e8f0;
+        }
+        /* MathJax overrides to prevent overflow */
+        mjx-container {
+            font-size: 1.1em !important;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="flex flex-col md:flex-row min-h-screen">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="w-full md:w-72 bg-white border-r border-gray-200 md:min-h-screen p-6 sticky top-0 z-10 md:static">
+            <div class="flex items-center gap-3 mb-8 px-2">
+                <div class="bg-blue-600 text-white p-2 rounded-lg">
+                    <i data-lucide="sigma" class="w-6 h-6"></i>
+                </div>
+                <h1 class="text-xl font-bold text-gray-900 tracking-tight">Calculus Atlası</h1>
+            </div>
+            
+            <nav class="space-y-1">
+                <a href="#" class="nav-link active" data-target="anasayfa">
+                    <i data-lucide="home"></i> Anasayfa
+                </a>
+                <a href="#" class="nav-link" data-target="bolum1">
+                    <i data-lucide="calculator"></i> Türev Kuralları
+                </a>
+                <a href="#" class="nav-link" data-target="bolum2">
+                    <i data-lucide="triangle"></i> Trigonometri
+                </a>
+                <a href="#" class="nav-link" data-target="bolum3">
+                    <i data-lucide="arrow-right-circle"></i> Limit Teoremleri
+                </a>
+                <a href="#" class="nav-link" data-target="bolum4">
+                    <i data-lucide="shield-check"></i> Varlık Teoremleri
+                </a>
+                <a href="#" class="nav-link" data-target="bolum6">
+                    <i data-lucide="bar-chart-2"></i> Görsel Teoremler
+                </a>
+                <a href="#" class="nav-link" data-target="bolum5">
+                    <i data-lucide="lightbulb"></i> Ekstra İpuçları
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="flex-1 p-6 md:p-12 overflow-y-auto">
+
+            <!-- Anasayfa -->
+            <section id="anasayfa" class="content-section space-y-6 bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                <div class="border-b border-gray-100 pb-6">
+                    <h2 class="text-3xl font-bold text-gray-900 mb-2">Calculus I: İnteraktif Teoremler ve Formüller Atlası</h2>
+                    <p class="text-lg text-gray-600">Matematiksel yolculuğunuzda size rehberlik edecek dijital çalışma arkadaşınız.</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="p-6 bg-blue-50 rounded-xl border border-blue-100">
+                        <h3 class="font-semibold text-blue-800 mb-2 flex items-center gap-2">
+                            <i data-lucide="book-open" class="w-5 h-5"></i> Formüller
+                        </h3>
+                        <p class="text-blue-700/80 text-sm">
+                            Türev kuralları, trigonometrik eşitlikler ve limit teoremleri tek bir yerde, temiz bir formatta.
+                        </p>
+                    </div>
+                    <div class="p-6 bg-indigo-50 rounded-xl border border-indigo-100">
+                        <h3 class="font-semibold text-indigo-800 mb-2 flex items-center gap-2">
+                            <i data-lucide="eye" class="w-5 h-5"></i> Görselleştirme
+                        </h3>
+                        <p class="text-indigo-700/80 text-sm">
+                            <a href="#" class="underline hover:text-indigo-900" onclick="document.querySelector('[data-target=bolum6]').click()">Görsel Teoremler</a> bölümünde MVT ve IVT gibi soyut kavramları grafiklerle keşfedin.
+                        </p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bölüm 1: Temel Türev Kuralları -->
+            <section id="bolum1" class="content-section hidden space-y-6 bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                <header>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-2">Bölüm 1: Temel Türev Kuralları</h2>
+                    <p class="text-gray-500">Fonksiyonların türevlerini alırken kullanılan temel cebirsel operatörler.</p>
+                </header>
+                
+                <div class="overflow-x-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th class="w-1/4">Kural Adı</th>
+                                <th class="w-1/3">Formül</th>
+                                <th>Açıklama</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="font-medium text-gray-700">Sabit ile Çarpım</td>
+                                <td>$\frac{d}{dx}[c \cdot f(x)] = c \cdot f'(x)$</td>
+                                <td class="text-gray-600">Sabit sayı türevin dışına çıkar.</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium text-gray-700">Toplam/Fark</td>
+                                <td>$\frac{d}{dx}[f(x) \pm g(x)] = f'(x) \pm g'(x)$</td>
+                                <td class="text-gray-600">Terimlerin türevi ayrı ayrı alınır.</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium text-gray-700">Çarpım Kuralı</td>
+                                <td>$\frac{d}{dx}[f \cdot g] = f'g + fg'$</td>
+                                <td class="text-gray-600">"Birincinin türevi çarpı ikinci, artı ikincinin türevi çarpı birinci."</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium text-gray-700">Bölüm Kuralı</td>
+                                <td>$\frac{d}{dx}\left[\frac{f}{g}\right] = \frac{f'g - fg'}{g^2}$</td>
+                                <td class="text-gray-600">"Payın türevi payda eksi paydanın türevi pay, bölü paydanın karesi."</td>
+                            </tr>
+                            <tr>
+                                <td class="font-medium text-gray-700">Zincir Kuralı</td>
+                                <td>$\frac{d}{dx}[f(g(x))] = f'(g(x)) \cdot g'(x)$</td>
+                                <td class="text-gray-600">"Dışın türevi (iç aynen kalır) çarpı içinin türevi."</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Bölüm 2: Trigonometri -->
+            <section id="bolum2" class="content-section hidden space-y-8 bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                <header>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-2">Bölüm 2: Trigonometri</h2>
+                    <p class="text-gray-500">"Co-" kuralını unutma: İsmi <strong>Co</strong> ile başlayanların ($\cos, \cot, \csc$) türevi negatiftir.</p>
+                </header>
+
+                <!-- 2.1: Özel Trigonometrik Limitler -->
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">
+                        <i data-lucide="arrow-right-circle" class="w-4 h-4 text-blue-500"></i> Özel Limitler
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Limit İfadesi</th>
+                                    <th class="text-center">Sonuç</th>
+                                    <th>Not</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>$\displaystyle \lim_{x \to 0} \frac{\sin x}{x}$</td>
+                                    <td class="font-bold text-center text-blue-600">1</td>
+                                    <td class="text-gray-600">En temel trigonometrik limit (Sandwich Teoremi ile kanıtlanır).</td>
+                                </tr>
+                                <tr>
+                                    <td>$\displaystyle \lim_{x \to 0} \frac{1 - \cos x}{x}$</td>
+                                    <td class="font-bold text-center text-blue-600">0</td>
+                                    <td class="text-gray-600">Cosine için kritik limit.</td>
+                                </tr>
+                                <tr>
+                                    <td>$\displaystyle \lim_{x \to 0} \frac{\tan x}{x}$</td>
+                                    <td class="font-bold text-center text-blue-600">1</td>
+                                    <td class="text-gray-600">Sinüs ile benzer davranır.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 2.2: Standart Trigonometrik Türevler -->
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4 mt-8 flex items-center gap-2">
+                        <i data-lucide="function-square" class="w-4 h-4 text-indigo-500"></i> Standart Türevler
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Fonksiyon $f(x)$</th>
+                                    <th>Türevi $f'(x)$</th>
+                                    <th>İpucu</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>$\sin x$</td><td>$\cos x$</td><td class="text-gray-500">Pozitif</td></tr>
+                                <tr><td>$\cos x$</td><td class="text-red-600 font-medium">$-\sin x$</td><td class="text-red-500 text-sm">Negatif</td></tr>
+                                <tr><td>$\tan x$</td><td>$\sec^2 x$</td><td class="text-gray-500">Sekant kare</td></tr>
+                                <tr><td>$\cot x$</td><td class="text-red-600 font-medium">$-\csc^2 x$</td><td class="text-red-500 text-sm">Negatif Kosekant kare</td></tr>
+                                <tr><td>$\sec x$</td><td>$\sec x \tan x$</td><td class="text-gray-500">Kendisi ve tanjant</td></tr>
+                                <tr><td>$\csc x$</td><td class="text-red-600 font-medium">$-\csc x \cot x$</td><td class="text-red-500 text-sm">Negatif, kendisi ve kotanjant</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- 2.3: Ters Trigonometrik Türevler -->
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4 mt-8 flex items-center gap-2">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4 text-green-500"></i> Ters Trigonometrik (Inverse)
+                    </h3>
+                    <div class="overflow-x-auto">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Fonksiyon $y$</th>
+                                    <th>Türevi $y'$</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>$\arcsin x$</td><td>$\displaystyle \frac{1}{\sqrt{1-x^2}}$</td></tr>
+                                <tr><td>$\arccos x$</td><td class="text-red-600 font-medium">$\displaystyle -\frac{1}{\sqrt{1-x^2}}$</td></tr>
+                                <tr><td>$\arctan x$</td><td>$\displaystyle \frac{1}{1+x^2}$</td></tr>
+                                <tr><td>$\text{arccot } x$</td><td class="text-red-600 font-medium">$\displaystyle -\frac{1}{1+x^2}$</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bölüm 3: Temel Limit Teoremleri -->
+            <section id="bolum3" class="content-section hidden space-y-6 bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                <header>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-2">Bölüm 3: Limit Teoremleri</h2>
+                    <p class="text-gray-500">$\lim_{x \to c} f(x) = L$ ve $\lim_{x \to c} g(x) = M$ olsun.</p>
+                </header>
+                <div class="overflow-x-auto">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Kural</th>
+                                <th>Formül</th>
+                                <th>Koşul</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Toplam</td><td>$\lim (f + g) = L + M$</td><td class="text-gray-400">-</td></tr>
+                            <tr><td>Fark</td><td>$\lim (f - g) = L - M$</td><td class="text-gray-400">-</td></tr>
+                            <tr><td>Çarpım</td><td>$\lim (f \cdot g) = L \cdot M$</td><td class="text-gray-400">-</td></tr>
+                            <tr><td>Bölüm</td><td>$\displaystyle \lim \frac{f}{g} = \frac{L}{M}$</td><td class="text-orange-600">$M \neq 0$ olmalı</td></tr>
+                            <tr><td>Kök</td><td>$\lim \sqrt[n]{f(x)} = \sqrt[n]{L}$</td><td class="text-gray-500">Çift $n$ için $L \ge 0$</td></tr>
+                            <tr><td>Polinom</td><td>$\lim P(x) = P(c)$</td><td class="text-gray-500">Doğrudan yerine koyma</td></tr>
+                            <tr><td>Sıkıştırma</td><td>$g \le f \le h \implies \lim f = L$</td><td class="text-gray-500">$\lim g = \lim h = L$ ise</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Bölüm 4: Kritik Varlık Teoremleri -->
+            <section id="bolum4" class="content-section hidden space-y-8 bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                <header>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">Bölüm 4: Varlık Teoremleri (Existence)</h2>
+                    <p class="text-gray-500">Çözümün "nerede" olduğunu değil, "var olduğunu" garanti eden teoremler.</p>
+                </header>
+                
+                <div class="grid gap-6">
+                    <!-- IVT -->
+                    <div class="flex gap-4 p-4 rounded-xl bg-gray-50 border border-gray-100 transition hover:shadow-md">
+                        <div class="flex-shrink-0 mt-1 text-blue-500"><i data-lucide="git-commit" class="w-6 h-6"></i></div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">Intermediate Value Theorem (IVT)</h3>
+                            <p class="text-sm font-medium text-blue-600 mb-2">"Kesinti yoksa atlama da yoktur."</p>
+                            <p class="text-gray-600 leading-relaxed">
+                                $f$, $[a, b]$ kapalı aralığında sürekliyse ve $k$ sayısı $f(a)$ ile $f(b)$ arasındaysa; $f(c)=k$ olacak şekilde arada en az bir $c$ vardır.
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- EVT -->
+                    <div class="flex gap-4 p-4 rounded-xl bg-gray-50 border border-gray-100 transition hover:shadow-md">
+                        <div class="flex-shrink-0 mt-1 text-purple-500"><i data-lucide="trending-up" class="w-6 h-6"></i></div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">Extreme Value Theorem (EVT)</h3>
+                            <p class="text-sm font-medium text-purple-600 mb-2">"Her tırmanışın bir zirvesi vardır."</p>
+                            <p class="text-gray-600 leading-relaxed">
+                                Kapalı $[a, b]$ aralığında sürekli her fonksiyon, bu aralıkta mutlaka bir mutlak maksimum ve minimum değere ulaşır.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- MVT -->
+                    <div class="flex gap-4 p-4 rounded-xl bg-gray-50 border border-gray-100 transition hover:shadow-md">
+                        <div class="flex-shrink-0 mt-1 text-indigo-500"><i data-lucide="percent" class="w-6 h-6"></i></div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">Mean Value Theorem (MVT)</h3>
+                            <p class="text-sm font-medium text-indigo-600 mb-2">"Ortalama hıza, anlık olarak en az bir kere ulaşılır."</p>
+                            <p class="text-gray-600 leading-relaxed mb-2">
+                                $$f'(c) = \frac{f(b) - f(a)}{b - a}$$
+                            </p>
+                            <p class="text-gray-500 text-sm">Şartlar: Fonksiyon $[a, b]$'de sürekli, $(a, b)$'de türevlenebilir olmalı.</p>
+                        </div>
+                    </div>
+
+                    <!-- Rolle -->
+                    <div class="flex gap-4 p-4 rounded-xl bg-gray-50 border border-gray-100 transition hover:shadow-md">
+                        <div class="flex-shrink-0 mt-1 text-pink-500"><i data-lucide="rotate-cw" class="w-6 h-6"></i></div>
+                        <div>
+                            <h3 class="text-lg font-bold text-gray-800">Rolle Teoremi</h3>
+                            <p class="text-sm font-medium text-pink-600 mb-2">"Gittiğin yere geri döndüysen, bir ara durmuşsundur."</p>
+                            <p class="text-gray-600 leading-relaxed">
+                                MVT'nin özel halidir. Eğer $f(a) = f(b)$ ise, türevin sıfır olduğu ($f'(c)=0$) bir nokta vardır.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bölüm 6: Görsel Teoremler -->
+            <section id="bolum6" class="content-section hidden space-y-10 bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                <header>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">Bölüm 6: Görsel Teoremler</h2>
+                    <p class="text-gray-500">Kavramları grafiklerle anlayın.</p>
+                </header>
+
+                <!-- MVT Chart -->
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Ortalama Değer Teoremi (MVT)</h3>
+                    <p class="text-gray-600 mb-4 text-sm">Kırmızı kesikli çizgi (kiriş) ile mavi çizgilerin (teğet) paralel olduğu anlar.</p>
+                    <div class="chart-container">
+                        <canvas id="mvtChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- IVT Chart -->
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Ara Değer Teoremi (IVT)</h3>
+                    <p class="text-gray-600 mb-4 text-sm">Sürekli fonksiyon, pembe çizgiyi ($y_0$) kesmeden karşıya geçemez.</p>
+                    <div class="chart-container">
+                        <canvas id="ivtChart"></canvas>
+                    </div>
+                </div>
+                
+                <!-- Rolle's Chart -->
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Rolle Teoremi</h3>
+                    <p class="text-gray-600 mb-4 text-sm">Başlangıç ve bitiş yükseklikleri eşitse, arada düz bir tepe noktası vardır.</p>
+                    <div class="chart-container">
+                        <canvas id="rolleChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Squeeze Chart -->
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Sıkıştırma Teoremi (Sandwich)</h3>
+                    <p class="text-gray-600 mb-4 text-sm">Sarı sınırlar daraldıkça, mavi fonksiyon mecburen arada sıkışır.</p>
+                    <div class="chart-container">
+                        <canvas id="squeezeChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- sin(x)/x Chart -->
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Limit Görseli: $\lim_{x \to 0} \frac{\sin x}{x}$</h3>
+                    <p class="text-gray-600 mb-4 text-sm">0 noktasında tanımsız olsa da limit 1'e yaklaşır.</p>
+                    <div class="chart-container">
+                        <canvas id="sinxChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bölüm 5: Ekstra İpuçları -->
+            <section id="bolum5" class="content-section hidden space-y-6 bg-white p-8 rounded-2xl shadow-sm border border-gray-100">
+                <header>
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">Bölüm 5: Ekstra İpuçları</h2>
+                </header>
+
+                <div class="border-l-4 border-indigo-500 bg-indigo-50 p-6 rounded-r-lg">
+                    <h3 class="text-xl font-bold text-indigo-900 mb-2">L'Hôpital Kuralı</h3>
+                    <div class="text-indigo-800 space-y-2">
+                        <p><strong>Ne zaman:</strong> Limit alırken $\frac{0}{0}$ veya $\frac{\infty}{\infty}$ belirsizliği ile karşılaşıldığında.</p>
+                        <p class="py-2 font-mono text-lg bg-white/50 inline-block px-3 rounded">
+                            $\displaystyle \lim_{x \to c} \frac{f(x)}{g(x)} = \lim_{x \to c} \frac{f'(x)}{g'(x)}$
+                        </p>
+                        <p class="text-sm mt-2"><strong>Not:</strong> Bölüm türevi <u>almayın</u>. Payın ve paydanın türevini ayrı ayrı alın.</p>
+                    </div>
+                </div>
+                
+                <div class="border-l-4 border-emerald-500 bg-emerald-50 p-6 rounded-r-lg">
+                    <h3 class="text-xl font-bold text-emerald-900 mb-2">Fermat Teoremi</h3>
+                    <div class="text-emerald-800">
+                        <p class="mb-2">Yerel maksimum veya minimum noktalarında, eğer türev varsa, o türev <strong>sıfırdır</strong>.</p>
+                        <p class="font-mono font-bold">$f'(c) = 0$</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        // Initialize Icons
+        lucide.createIcons();
+
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // --- Navigation Logic ---
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.content-section');
+            const anasayfa = document.getElementById('anasayfa');
+
+            // Set initial active link
+            navLinks.forEach(link => {
+                if(link.dataset.target === 'anasayfa') {
+                    link.classList.add('active');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.dataset.target;
+                    
+                    // Hide all sections
+                    sections.forEach(section => {
+                        section.classList.add('hidden');
+                    });
+                    
+                    // Show target section
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        targetSection.classList.remove('hidden');
+                    }
+                    
+                    // Update active link
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    link.classList.add('active');
+                });
+            });
+
+            // --- Chart.js Logic ---
+            // (Grafik oluşturma kodları aynı kalıyor, sadece yeniden tanımlanıyor)
+            
+            function generatePoints(func, min, max, step) {
+                let points = [];
+                for (let x = min; x <= max; x += step) {
+                    points.push({x: x, y: func(x)});
+                }
+                return points;
+            }
+            
+            // 1. MVT Chart
+            function createMVTChart() {
+                const ctx = document.getElementById('mvtChart');
+                if (!ctx) return;
+                
+                const f = x => 0.1 * Math.pow(x, 3) - 0.5 * x + 5;
+                const a = -6, b = 7;
+                const fa = f(a), fb = f(b);
+                const secantSlope = (fb - fa) / (b - a);
+                const secant = x => secantSlope * (x - a) + fa;
+                const c = Math.sqrt((secantSlope + 0.5) / 0.3);
+                const c_neg = -c;
+                const fc = f(c);
+                const tangent = x => secantSlope * (x - c) + fc;
+                const tangent_neg = x => secantSlope * (x - c_neg) + f(c_neg);
+
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        datasets: [
+                            { label: 'f(x)', data: generatePoints(f, -8, 8, 0.5), borderColor: '#3b82f6', tension: 0.1, fill: false, pointRadius: 0 },
+                            { label: 'Kiriş', data: [{x: a, y: fa}, {x: b, y: fb}], borderColor: '#ef4444', borderDash: [5, 5], fill: false, pointRadius: 4 },
+                            { label: 'Teğet', data: generatePoints(tangent, c - 3, c + 3, 1), borderColor: '#1d4ed8', fill: false, pointRadius: 0 },
+                            { label: 'Teğet 2', data: generatePoints(tangent_neg, c_neg - 3, c_neg + 3, 1), borderColor: '#1d4ed8', fill: false, pointRadius: 0 }
+                        ]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, scales: { x: { type: 'linear' }, y: {} } }
+                });
+            }
+
+            // 2. IVT Chart
+            function createIVTChart() {
+                const ctx = document.getElementById('ivtChart');
+                if (!ctx) return;
+                
+                const f = x => Math.sin(x) + x / 2 + 3;
+                const a = 1, b = 9;
+                const fa = f(a), fb = f(b);
+                const y0 = 6;
+                const c = 5.6; 
+
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        datasets: [
+                            { label: 'f(x)', data: generatePoints(f, 0, 10, 0.2), borderColor: '#059669', tension: 0.2, fill: false, pointRadius: 0 },
+                            { label: 'y_0', data: [{x: 0, y: y0}, {x: 10, y: y0}], borderColor: '#db2777', borderDash: [5, 5], fill: false, pointRadius: 0 },
+                            { label: 'Noktalar', type: 'bubble', data: [{x: a, y: fa, r: 5}, {x: b, y: fb, r: 5}, {x: c, y: y0, r: 6}], backgroundColor: ['#059669', '#059669', '#db2777'] }
+                        ]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, scales: { x: { type: 'linear' }, y: {} } }
+                });
+            }
+            
+            // 3. Rolle's Chart
+            function createRolleChart() {
+                const ctx = document.getElementById('rolleChart');
+                if (!ctx) return;
+                
+                const f = x => Math.sin(x);
+                const a = 0.5, b = Math.PI - 0.5;
+                const fa = f(a), fb = f(b);
+                const c = Math.PI / 2;
+                const fc = f(c);
+                const tangent = x => fc;
+
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        datasets: [
+                            { label: 'f(x)', data: generatePoints(f, 0, Math.PI, 0.1), borderColor: '#6d28d9', tension: 0.1, fill: false, pointRadius: 0 },
+                            { label: 'f(a)=f(b)', data: [{x: a, y: fa}, {x: b, y: fb}], borderColor: '#a21caf', borderDash: [5, 5], fill: false, pointRadius: 5 },
+                            { label: 'Yatay Teğet', data: generatePoints(tangent, c - 1, c + 1, 0.5), borderColor: '#4b5563', fill: false, pointRadius: 0 }
+                        ]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, scales: { x: { type: 'linear' }, y: {} } }
+                });
+            }
+
+            // 4. Squeeze Chart
+            function createSqueezeChart() {
+                const ctx = document.getElementById('squeezeChart');
+                if (!ctx) return;
+
+                const h = x => 0.5 * x*x + 1;
+                const g = x => -0.5 * x*x + 1;
+                const f = x => (0.5 * x*x * Math.sin(10/x)) + 1;
+
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        datasets: [
+                            { label: 'Üst Sınır', data: generatePoints(h, -3, 3, 0.1), borderColor: '#ca8a04', fill: false, pointRadius: 0 },
+                            { label: 'Alt Sınır', data: generatePoints(g, -3, 3, 0.1), borderColor: '#ca8a04', fill: false, pointRadius: 0 },
+                            { label: 'Sıkışan', data: generatePoints(f, -3, 3, 0.02), borderColor: '#1d4ed8', fill: false, pointRadius: 0 }
+                        ]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, scales: { x: { type: 'linear' }, y: {} } }
+                });
+            }
+
+            // 5. sin(x)/x Chart
+            function createSinxChart() {
+                const ctx = document.getElementById('sinxChart');
+                if (!ctx) return;
+                
+                const f = x => (x === 0) ? null : Math.sin(x) / x;
+
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        datasets: [
+                            { label: 'sin(x)/x', data: generatePoints(f, -10, 10, 0.1), borderColor: '#be185d', tension: 0.1, fill: false, pointRadius: 0 },
+                            { label: 'Limit', type: 'bubble', data: [{x: 0, y: 1, r: 6}], backgroundColor: '#be185d', borderColor: '#ffffff' }
+                        ]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, scales: { x: { type: 'linear' }, y: {} } }
+                });
+            }
+
+            createMVTChart();
+            createIVTChart();
+            createRolleChart();
+            createSqueezeChart();
+            createSinxChart();
+        });
+    </script>
+</body>
+</html>
