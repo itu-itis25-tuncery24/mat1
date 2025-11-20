@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Türevler — Calculus Atlas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- MathJax for LaTeX rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$','$'], ['\\(','\\)']]
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #f8fafc; color: #111827; }
+        .container { max-width: 900px; margin: 3rem auto; padding: 1.5rem; background: #ffffff; border-radius: 12px; border: 1px solid #e6edf3; }
+        .back { display: inline-flex; gap: .5rem; align-items: center; color: #2563eb; text-decoration: none; }
+        h1 { font-size: 1.5rem; margin-bottom: .5rem; }
+        .muted { color: #6b7280; }
+        table { width: 100%; border-collapse: collapse; margin-top: .75rem; }
+        th, td { padding: .75rem; border-bottom: 1px solid #eef2f7; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <a class="back" href="index.html"><i data-lucide="arrow-left" class="w-4 h-4"></i> Geri: Anasayfa</a>
+        <h1>Türevler — Kritik Noktalar, Ekstrema ve Dönüm Noktaları</h1>
+        <p class="muted">Bu sayfa yalnızca türevle ilgili kritik içerikleri içerir. (TR + EN açıklamalar)</p>
+
+        <section id="kritik-content" style="margin-top:1rem;">
+            <h2 class="text-lg font-semibold">Kritik Noktalar, Ekstrema ve Dönüm Noktaları — Critical / Extremum / Inflection</h2>
+            <p class="muted">Bir noktanın ekstremum (yerel maksimum veya minimum) veya dönüm noktası (inflection) olup olmadığını belirlemek için önce türevler incelenir. İngilizce karşılıklar parantez içinde verilmiştir.</p>
+
+            <ul style="margin-left:1rem; margin-top:.5rem; color:#374151;">
+                <li><strong>Kritik nokta (Critical point):</strong> $f'(c)=0$ veya $f'$ tanımsız ise $x=c$ bir kritik noktadır. (Critical point)</li>
+                <li><strong>Yerel maksimum (Local maximum):</strong> genelde $f'(c)=0$ ve $f''(c)&lt;0$ ise local maximum'tır. (Local maximum)</li>
+                <li><strong>Yerel minimum (Local minimum):</strong> genelde $f'(c)=0$ ve $f''(c)&gt;0$ ise local minimum'dur. (Local minimum)</li>
+                <li><strong>Dönüm / İnfüksiyon (Inflection point):</strong> genelde $f''(c)=0$ ve $f''$ işaret değiştiriyorsa $c$ dönüm noktasıdır; $f''(c)=0$ tek başına yeterli değildir. (Inflection point)</li>
+                <li><strong>Ekstremum (Extremum):</strong> maximum veya minimum'un ortak adıdır (extremum / extrema).</li>
+            </ul>
+
+            <div style="background:#f9fafb;padding:1rem;border-radius:8px;margin-top:1rem;border:1px solid #eef2f7;">
+                <h3 style="margin:0 0 .5rem 0;">İkinci türev testi / Second derivative test</h3>
+                <p class="muted">Özet: $f'(c)=0$ ise</p>
+                <ul style="margin-left:1rem;color:#374151;">
+                    <li>$f''(c)&gt;0 \Rightarrow$ yerel minimum (local minimum).</li>
+                    <li>$f''(c)&lt;0 \Rightarrow$ yerel maksimum (local maximum).</li>
+                    <li>$f''(c)=0 \Rightarrow$ test belirsiz, daha ileri inceleme gerekir.</li>
+                </ul>
+            </div>
+
+            <div style="background:#fff;padding:1rem;border-radius:8px;margin-top:1rem;border:1px solid #eef2f7;">
+                <h3 style="margin:0 0 .5rem 0;">Kısa örnekler / Short examples</h3>
+                <ol style="margin-left:1rem;color:#374151;">
+                    <li><strong>$f(x)=x^2$</strong>: $f'(x)=2x$, $f'(0)=0$, $f''(0)=2&gt;0$ → $x=0$ yerel (ve global) minimum.</li>
+                    <li><strong>$f(x)=x^3$</strong>: $f'(x)=3x^2$, $f'(0)=0$, $f''(x)=6x$, $f''(0)=0$ ancak $f''$ işaret değiştirir → $x=0$ bir dönüm noktası (inflection), ekstremum değil.</li>
+                    <li><strong>$f(x)=x^3-3x$</strong>: $f'(x)=3x^2-3$, kritikler $x=\pm1$. $f''(x)=6x$ → $x=-1$: $f''(-1)=-6&lt;0$ (local max), $x=1$: $f''(1)=6&gt;0$ (local min).</li>
+                </ol>
+            </div>
+
+        </section>
+
+        <footer style="margin-top:1.5rem;color:#6b7280;font-size:.9rem;">
+            <p>Bu içerik `index.html`'den taşındı. Daha fazla etkileşim için anasayfaya dönün.</p>
+        </footer>
+    </div>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>
